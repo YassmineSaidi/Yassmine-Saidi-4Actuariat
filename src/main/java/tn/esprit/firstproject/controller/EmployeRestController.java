@@ -46,4 +46,22 @@ public class EmployeRestController {
     public Employe modifyEmploye(@RequestBody Employe employe) {
         return employeService.modifyEmploye(employe);
     }
+
+
+    @Operation(description = "Désaffecter un employe de son agence")
+    @PutMapping("/desaffecter-employe/{employe-id}")
+    public Employe desaffecterEmploye(
+            @PathVariable("employe-id") Long employeId) {
+
+        return employeService.desaffecterEmploye(employeId);
+    }
+
+    @Operation(description = "Affecter un employe à une agence")
+    @PutMapping("/affecter-employe/{employe-id}/{agence-id}")
+    public Employe affecterEmploye(
+            @PathVariable("employe-id") Long employeId,
+            @PathVariable("agence-id") Long agenceId) {
+
+        return employeService.affecterEmploye(employeId, agenceId);
+    }
 }

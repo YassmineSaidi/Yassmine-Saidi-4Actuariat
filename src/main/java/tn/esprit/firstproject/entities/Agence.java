@@ -3,7 +3,7 @@ package tn.esprit.firstproject.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import java.util.Set;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 @Entity
 @Getter
 @Setter
@@ -19,9 +19,10 @@ public class Agence {
     private String ville;
     private String adresse;
     private String telephone;
+    @JsonIgnore
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     private Set<Employe> employes;
-
+    @JsonIgnore
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     private Set<Vehicule> vehicules;
 }

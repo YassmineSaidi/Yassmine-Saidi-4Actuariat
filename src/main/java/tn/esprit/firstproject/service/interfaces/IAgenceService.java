@@ -15,4 +15,7 @@ public interface IAgenceService {
     public void removeAgence(Long agenceId);
 
     public Agence modifyAgence(Agence agence);
+    List<Agence> getAgencesByVille(String ville);
+
+    List<Agence> getAgencesByNomEndingWith(String nom);
 }

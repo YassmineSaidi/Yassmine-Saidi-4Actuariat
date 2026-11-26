@@ -7,7 +7,7 @@ import tn.esprit.firstproject.repository.MaintenanceRepository;
 import tn.esprit.firstproject.service.interfaces.IMaintenanceService;
 
 import java.util.List;
-
+import java.time.LocalDate;
 @Service
 @AllArgsConstructor
 public class MaintenanceServiceImpl implements IMaintenanceService {
@@ -32,5 +32,13 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
 
     public Maintenance modifyMaintenance(Maintenance maintenance) {
         return maintenanceRepository.save(maintenance);
+    }
+
+
+    @Override
+    public List<Maintenance> getMaintenancesByDateFinBetween(
+            LocalDate date1, LocalDate date2) {
+
+        return maintenanceRepository.findByDateFinBetween(date1, date2);
     }
 }

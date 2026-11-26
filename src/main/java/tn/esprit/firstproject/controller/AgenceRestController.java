@@ -46,4 +46,18 @@ public class AgenceRestController {
     public Agence modifyAgence(@RequestBody Agence agence) {
         return agenceService.modifyAgence(agence);
     }
+
+
+    @Operation(description = "Rechercher les agences par ville")
+    @GetMapping("/by-ville/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable String ville) {
+        return agenceService.getAgencesByVille(ville);
+    }
+
+
+    @Operation(description = "Rechercher les agences dont le nom se termine par une chaine")
+    @GetMapping("/nom-ending-with/{nom}")
+    public List<Agence> getAgencesByNomEndingWith(@PathVariable String nom) {
+        return agenceService.getAgencesByNomEndingWith(nom);
+    }
 }

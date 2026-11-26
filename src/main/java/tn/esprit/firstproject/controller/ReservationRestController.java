@@ -8,7 +8,8 @@ import tn.esprit.firstproject.entities.Reservation;
 import tn.esprit.firstproject.service.interfaces.IReservationService;
 
 import java.util.List;
-
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 @Tag(name = "Gestion des reservations")
 @RestController
 @AllArgsConstructor
@@ -47,5 +48,25 @@ public class ReservationRestController {
     @PutMapping("/modify-reservation")
     public Reservation modifyReservation(@RequestBody Reservation reservation) {
         return reservationService.modifyReservation(reservation);
+
+    }
+
+    @Operation(description = "Rechercher les reservations apres une date de debut")
+    @GetMapping("/date-debut-after/{date}")
+    public List<Reservation> getReservationsByDateDebutAfter(
+            @PathVariable
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+
+        return reservationService.getReservationsByDateDebutAfter(date);
+    }
+
+
+    @Operation(description = "Rechercher les reservations avant une date de fin")
+    @GetMapping("/date-fin-before/{date}")
+    public List<Reservation> getReservationsByDateFinBefore(
+            @PathVariable
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+
+        return reservationService.getReservationsByDateFinBefore(date);
     }
 }

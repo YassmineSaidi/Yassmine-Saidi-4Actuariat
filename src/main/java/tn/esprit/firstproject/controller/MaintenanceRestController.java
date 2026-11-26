@@ -8,7 +8,8 @@ import tn.esprit.firstproject.entities.Maintenance;
 import tn.esprit.firstproject.service.interfaces.IMaintenanceService;
 
 import java.util.List;
-
+import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 @Tag(name = "Gestion des maintenances")
 @RestController
 @AllArgsConstructor
@@ -47,5 +48,17 @@ public class MaintenanceRestController {
     @PutMapping("/modify-maintenance")
     public Maintenance modifyMaintenance(@RequestBody Maintenance maintenance) {
         return maintenanceService.modifyMaintenance(maintenance);
+    }
+
+
+    @Operation(description = "Rechercher les maintenances entre deux dates de fin")
+    @GetMapping("/date-fin-between/{date1}/{date2}")
+    public List<Maintenance> getMaintenancesByDateFinBetween(
+            @PathVariable
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date1,
+            @PathVariable
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date2) {
+
+        return maintenanceService.getMaintenancesByDateFinBetween(date1, date2);
     }
 }
